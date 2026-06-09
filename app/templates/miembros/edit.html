@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+
+{% block title %} Editar Miembro {% endblock %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <div class="card shadow-sm mx-auto" style="max-width: 600px;">
+        
+        <div class="card-header bg-light">
+            <h4 class="mb-0">Editar Miembro</h4>
+        </div>
+
+        <div class="card-body">
+
+            <form method="post">
+
+                <div class="mb-3">
+                    <label class="form-label">Nombre</label>
+                    <input type="text" name="nombre" class="form-control" value="{{ miembro.nombre }}" required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Email</label>
+                    <input type="email" name="email" class="form-control" value="{{ miembro.email }}" required>
+                </div>
+
+                <div class="d-flex gap-2">
+                    <button type="submit" class="btn btn-success">
+                        Guardar Cambios
+                    </button>
+
+                    <a href="{{ url_for('bp_miembros.index') }}"
+                       class="btn btn-primary">
+                        Cancelar
+                    </a>
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

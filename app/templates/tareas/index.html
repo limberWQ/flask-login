@@ -1,0 +1,79 @@
+{% extends 'base.html' %}
+
+{% block title %} Tareas {% endblock %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <div class="card shadow-sm mb-4">
+        <div class="card-header bg-light">
+            <h4 class="mb-0">Gestión de Tareas</h4>
+        </div>
+
+        <div class="card-body">
+
+            <div class="mb-3">
+                <a href="{{ url_for('bp_tareas.create') }}"
+                   class="btn btn-primary">
+                    Nueva Tarea
+                </a>
+
+                <a href="{{ url_for('bp_main.dashboard') }}"
+                   class="btn btn-secondary">
+                    Volver al Dashboard
+                </a>
+            </div>
+
+            <table class="table table-hover align-middle">
+                <thead class="table-light">
+                    <tr>
+                        <th>Descripcion</th>
+                        <th>Completado</th>
+                        <th width="200">Acciones</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for item in tareas %}
+                    <tr>
+                        <td>{{ item.descripcion }}</td>
+                        <td>
+                            {% if item.completado %}
+                                Completado
+                            {% else %}
+                                No completado
+                            {% endif %}
+                        </td>
+                        
+                        <td>
+                            <a href="{{ url_for('bp_tareas.edit', id=item.id) }}"
+                               class="btn btn-warning btn-sm">
+                                Editar
+                            </a>
+
+                            <a href="{{ url_for('bp_tareas.delete', id=item.id) }}"
+                               class="btn btn-danger btn-sm">
+                                Eliminar
+                            </a>
+                        </td>
+                    </tr>
+
+                    {% else %}
+                    <tr>
+                        <td colspan="3" class="text-center text-muted">
+                            No hay tareas registradas.
+                        </td>
+                    </tr>
+                    {% endfor %}
+
+                </tbody>
+            </table>
+
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}
